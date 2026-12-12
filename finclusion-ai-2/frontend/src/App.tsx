@@ -28,6 +28,7 @@ const Retirement = lazy(() => import('./pages/Retirement'));
 const FDCalculator = lazy(() => import('./pages/FDCalculator'));
 const CreditScore = lazy(() => import('./pages/CreditScore'));
 const OptionsTrading = lazy(() => import('./pages/OptionsTrading'));
+const SIPCalculator = lazy(() => import('./pages/SIPCalculator'));
 
 const PageLoader = () => (
   <div className="flex h-screen w-full items-center justify-center bg-[var(--bg-base)]">
@@ -84,6 +85,7 @@ function AIModelWrapper({ children }: { children: React.ReactNode }) {
               <Route path="/fd-calculator" element={<ProtectedRoute><PageTransition><FDCalculator /></PageTransition></ProtectedRoute>} />
               <Route path="/credit-score" element={<ProtectedRoute><PageTransition><CreditScore /></PageTransition></ProtectedRoute>} />
               <Route path="/options" element={<ProtectedRoute><PageTransition><OptionsTrading /></PageTransition></ProtectedRoute>} />
+              <Route path="/sip-calculator" element={<ProtectedRoute><PageTransition><SIPCalculator /></PageTransition></ProtectedRoute>} />
               <Route path="/ai-assistant" element={<ProtectedRoute><PageTransition><AIFinancialAssistant /></PageTransition></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute><PageTransition><Profile /></PageTransition></ProtectedRoute>} />
               <Route path="*" element={<Navigate to="/" replace />} />

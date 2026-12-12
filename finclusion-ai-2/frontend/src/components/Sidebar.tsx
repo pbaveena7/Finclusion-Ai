@@ -39,6 +39,7 @@ const NAV_SECTIONS = [
     label: 'Plan',
     items: [
       { id: 'goals', label: 'Goals', icon: Target, path: '/goals' },
+      { id: 'sip-calculator', label: 'SIP Calculator', icon: Wallet, path: '/sip-calculator' },
       { id: 'loans', label: 'Loan Calculator', icon: Calculator, path: '/loans' },
       { id: 'tax', label: 'Tax Planner', icon: Receipt, path: '/tax' },
       { id: 'retirement', label: 'FIRE Calculator', icon: Palmtree, path: '/retirement' },

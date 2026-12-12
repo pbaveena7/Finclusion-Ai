@@ -14,6 +14,8 @@ import { useStore } from '../store/useStore';
 import { fetchIndices } from '../api';
 import Sidebar from '../components/Sidebar';
 import ScrollReveal from '../components/animations/ScrollReveal';
+import AnimatedCandleChart from '../components/animations/AnimatedCandleChart';
+import FloatingParticles from '../components/animations/FloatingParticles';
 
 export default function Stocks() {
   const user = useStore(state => state.user);
@@ -77,6 +79,9 @@ export default function Stocks() {
 
       {/* Main Content */}
       <main className="flex-1 lg:ml-64 relative min-h-screen flex flex-col z-10 h-screen overflow-y-auto">
+        {/* ── Animated graphic layer ── */}
+        <AnimatedCandleChart className="opacity-50" />
+        <FloatingParticles count={25} className="opacity-40" />
         <header className="px-8 py-5 flex justify-between items-center border-b backdrop-blur-md sticky top-0 z-30" style={{ background: 'var(--sidebar-bg)', borderColor: 'var(--sidebar-border)' }}>
           <div className="relative w-96">
             <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />

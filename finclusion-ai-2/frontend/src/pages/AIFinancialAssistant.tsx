@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSpeech } from '../hooks/useSpeech';
 import { Mic, MicOff, Send, Globe2, Loader2, Volume2, ShieldCheck, Square, Sparkles } from 'lucide-react';
 import { sendMessage } from '../api';
+import NeuralNetworkGraph from '../components/animations/NeuralNetworkGraph';
 
 const INDIAN_LANGUAGES = [
   { code: 'en-IN', name: 'English' },
@@ -147,7 +148,9 @@ export default function AIFinancialAssistant() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-transparent font-sans">
+    <div className="flex flex-col h-full bg-transparent font-sans relative overflow-hidden">
+      {/* ── Animated neural network background ── */}
+      <NeuralNetworkGraph className="opacity-40" />
       
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b z-10" style={{ background: 'var(--sidebar-bg)', borderColor: 'var(--border-card)' }}>

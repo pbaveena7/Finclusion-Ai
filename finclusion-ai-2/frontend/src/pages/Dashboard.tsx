@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Search, Bell, LayoutDashboard, LineChart, PieChart, 
   Wallet, Sprout, FileText, Settings,
   TrendingUp, Cloud, MoreVertical, CheckCircle2,
-  User, Leaf, ChevronDown
+  User, Leaf, ChevronDown, Calculator
 } from 'lucide-react';
 import { 
   AreaChart, Area, XAxis, YAxis, ResponsiveContainer, Tooltip,
@@ -15,6 +16,8 @@ import Sidebar from '../components/Sidebar';
 import ThemeSelector from '../components/ThemeSelector';
 import { useTranslation } from '../hooks/useTranslation';
 import ScrollReveal from '../components/animations/ScrollReveal';
+import FloatingParticles from '../components/animations/FloatingParticles';
+import DataFlowLines from '../components/animations/DataFlowLines';
 
 export default function Dashboard() {
   const { user, theme, setTheme } = useStore();
@@ -74,6 +77,9 @@ export default function Dashboard() {
 
       {/* Main Content */}
       <main className="flex-1 lg:ml-64 relative min-h-screen flex flex-col z-10 overflow-y-auto w-full">
+        {/* ── Animated graphic layer ── */}
+        <FloatingParticles count={40} className="opacity-60" />
+        <DataFlowLines lineCount={6} className="opacity-70" />
         
         {/* Topbar */}
         <header className="px-8 py-5 flex justify-between items-center border-b backdrop-blur-md sticky top-0 z-30" style={{ background: 'var(--sidebar-bg)', borderColor: 'var(--sidebar-border)' }}>
@@ -106,21 +112,42 @@ export default function Dashboard() {
 
         <div className="p-8 max-w-[1600px] mx-auto w-full">
           
-          <div className="mb-8">
+          <motion.div
+            className="mb-8"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+          >
             <h1 className="text-4xl font-extrabold mb-1 tracking-tight text-[var(--text-main)]">{t('nav.overview')}</h1>
             <p className="text-sm text-[var(--text-muted)]">{t('dashboard.welcome')}, {user?.name?.split(' ')[0] || 'Investor'}! Here is your portfolio summary.</p>
-          </div>
+          </motion.div>
 
-          <motion.div 
-            initial="hidden" animate="show" 
-            variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } }} 
+          {/* Unified stagger container — all cards animate as a group */}
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: { opacity: 0 },
+              show: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.12,
+                  delayChildren: 0.08,
+                  ease: [0.25, 0.46, 0.45, 0.94],
+                }
+              }
+            }}
             className="grid grid-cols-12 gap-6"
           >
             
             {/* ROW 1 */}
             
             {/* Total Portfolio Value */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 lg:col-span-4 glass-card-lg p-6 flex flex-col justify-between relative overflow-hidden group card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 lg:col-span-4 glass-card-lg p-6 flex flex-col justify-between relative overflow-hidden group card-hover">
               <div className="absolute top-0 right-0 w-32 h-32 blur-[60px] opacity-20 group-hover:opacity-40 transition-opacity" style={{ background: 'var(--accent-primary)' }} />
               <div className="flex justify-between items-start mb-2 relative z-10">
                 <div>
@@ -150,7 +177,11 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Key Highlights */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 lg:col-span-5 glass-card-lg p-6 flex flex-col justify-between group card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 lg:col-span-5 glass-card-lg p-6 flex flex-col justify-between group card-hover">
               <h3 className="font-bold mb-6 text-[var(--text-muted)] uppercase tracking-wider text-xs">Key Highlights</h3>
               <div className="grid grid-cols-3 gap-4 h-full">
                 <div className="flex flex-col justify-center">
@@ -181,7 +212,11 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Market Status */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 lg:col-span-3 glass-card-lg p-6 flex flex-col justify-between card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 lg:col-span-3 glass-card-lg p-6 flex flex-col justify-between card-hover">
               <div>
                 <h3 className="font-bold text-[var(--text-muted)] uppercase tracking-wider text-xs mb-1 flex items-center gap-2">Market Status</h3>
                 <p className="text-xl font-bold mt-2" style={{ color: 'var(--accent-primary)' }}>Moderate Growth</p>
@@ -219,7 +254,11 @@ export default function Dashboard() {
             {/* ROW 2 */}
             
             {/* Tax Efficiency */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 md:col-span-4 lg:col-span-3 glass-card-lg p-6 relative card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 md:col-span-4 lg:col-span-3 glass-card-lg p-6 relative card-hover">
               <MoreVertical className="w-4 h-4 absolute top-6 right-6" style={{ color: 'var(--text-dim)' }} />
               <h3 className="font-bold uppercase tracking-wider text-xs mb-6 flex items-center gap-2 text-[var(--text-muted)]">Tax Efficiency</h3>
               
@@ -250,7 +289,11 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Market Risk Analysis */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 md:col-span-4 lg:col-span-4 glass-card-lg p-6 relative card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 md:col-span-4 lg:col-span-4 glass-card-lg p-6 relative card-hover">
               <MoreVertical className="w-4 h-4 absolute top-6 right-6" style={{ color: 'var(--text-dim)' }} />
               <h3 className="font-bold uppercase tracking-wider text-xs mb-4 flex items-center gap-2 text-[var(--text-muted)]"><LineChart className="w-4 h-4" /> Risk Analysis</h3>
               
@@ -290,7 +333,11 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Ethical Investment Insights */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 md:col-span-4 lg:col-span-3 glass-card-lg p-6 relative card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 md:col-span-4 lg:col-span-3 glass-card-lg p-6 relative card-hover">
               <MoreVertical className="w-4 h-4 absolute top-6 right-6" style={{ color: 'var(--text-dim)' }} />
               <h3 className="font-bold uppercase tracking-wider text-xs mb-6 flex items-center gap-2 text-[var(--text-muted)]"><Leaf className="w-4 h-4" /> Ethical Insights</h3>
               
@@ -317,7 +364,11 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Asset Allocation */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 lg:col-span-2 lg:row-span-2 p-6 rounded-3xl relative overflow-hidden flex flex-col group" style={{ background: 'var(--accent-gradient)' }}>
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 lg:col-span-2 lg:row-span-2 p-6 rounded-3xl relative overflow-hidden flex flex-col group" style={{ background: 'var(--accent-gradient)' }}>
               <div className="absolute inset-0 bg-black/20" />
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
               
@@ -357,7 +408,11 @@ export default function Dashboard() {
             {/* ROW 3 */}
             
             {/* Retrospective Fund Comparison */}
-            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }} className="col-span-12 lg:col-span-10 glass-card-lg p-6 flex flex-col lg:flex-row gap-8 card-hover">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 lg:col-span-8 glass-card-lg p-6 flex flex-col lg:flex-row gap-8 card-hover">
               
               <div className="flex-1">
                 <div className="flex justify-between items-center mb-6">
@@ -432,6 +487,47 @@ export default function Dashboard() {
                 </button>
               </div>
 
+            </motion.div>
+
+            {/* SIP Widget */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 40, scale: 0.97 },
+                show:   { opacity: 1, y: 0,  scale: 1,    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+              }} className="col-span-12 lg:col-span-4 glass-card-lg p-6 flex flex-col justify-between relative card-hover">
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-glow" style={{ background: 'var(--accent-gradient)' }}>
+                    <Calculator className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold uppercase tracking-wider text-xs text-[var(--text-main)]">Quick SIP Planner</h3>
+                    <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Project your wealth</p>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-card)' }}>
+                    <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-dim)' }}>₹10,000 / month</p>
+                    <div className="flex items-end justify-between">
+                      <p className="text-sm font-bold text-[var(--text-muted)]">In 15 Years</p>
+                      <p className="text-xl font-extrabold" style={{ color: 'var(--accent-primary)' }}>₹50.4L</p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-card)' }}>
+                    <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-dim)' }}>₹25,000 / month</p>
+                    <div className="flex items-end justify-between">
+                      <p className="text-sm font-bold text-[var(--text-muted)]">In 15 Years</p>
+                      <p className="text-xl font-extrabold" style={{ color: 'var(--accent-primary)' }}>₹1.26Cr</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <Link to="/sip-calculator" className="mt-6 w-full py-3 rounded-xl text-xs font-bold transition-all text-center border text-[var(--text-main)] hover:bg-[var(--bg-card-hover)]" style={{ borderColor: 'var(--border-card)' }}>
+                Open Detailed Calculator →
+              </Link>
             </motion.div>
 
           </motion.div>

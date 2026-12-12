@@ -11,6 +11,8 @@ import { mockMutualFunds as mutualFunds } from '../data/mockMutualFunds';
 import { useStore } from '../store/useStore';
 import Sidebar from '../components/Sidebar';
 import ScrollReveal from '../components/animations/ScrollReveal';
+import DataFlowLines from '../components/animations/DataFlowLines';
+import AnimatedCandleChart from '../components/animations/AnimatedCandleChart';
 
 const RISK_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   'low':        { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
@@ -68,6 +70,9 @@ export default function MutualFunds() {
       <Sidebar activeId="analytics" />
 
       <main className="flex-1 lg:ml-64 relative min-h-screen flex flex-col z-10 overflow-y-auto w-full">
+        {/* ── Animated graphic layer ── */}
+        <AnimatedCandleChart className="opacity-35" />
+        <DataFlowLines lineCount={7} className="opacity-55" />
         {/* Header */}
         <header className="px-8 py-5 flex justify-between items-center border-b backdrop-blur-md sticky top-0 z-30" style={{ background: 'var(--sidebar-bg)', borderColor: 'var(--sidebar-border)' }}>
           <div className="flex gap-2 p-1.5 rounded-full border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-card)' }}>

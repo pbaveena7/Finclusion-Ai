@@ -13,6 +13,8 @@ import ThemeSelector from '../components/ThemeSelector';
 import { useStore } from '../store/useStore';
 import { mockPortfolio } from '../data/mockPortfolio';
 import ScrollReveal from '../components/animations/ScrollReveal';
+import FloatingParticles from '../components/animations/FloatingParticles';
+import DataFlowLines from '../components/animations/DataFlowLines';
 
 const ASSET_TYPES = ['all', 'stock', 'mutualfund', 'gold', 'fd', 'ppf'];
 
@@ -63,6 +65,9 @@ export default function Portfolio() {
       <Sidebar activeId="investments" />
 
       <main className="flex-1 lg:ml-64 relative min-h-screen flex flex-col z-10 overflow-y-auto w-full">
+        {/* ── Animated graphic layer ── */}
+        <FloatingParticles count={30} className="opacity-50" />
+        <DataFlowLines lineCount={5} className="opacity-60" />
         {/* Topbar */}
         <header className="px-8 py-5 flex justify-between items-center border-b backdrop-blur-md sticky top-0 z-30" style={{ background: 'var(--sidebar-bg)', borderColor: 'var(--sidebar-border)' }}>
           <div className="flex items-center gap-3">
